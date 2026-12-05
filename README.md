@@ -39,6 +39,10 @@ Table: `LLM_Wiki_Core`
 
 Full key design, access patterns, write paths, and the model-routing flow are in the design doc.
 
+## Cost
+
+On-Demand, verified Dec 5, 2026 (us-east-1, Standard): **$0.625 per million writes, $0.125 per million reads, storage $0.25/GB-month with the first 25 GB free.** At wiki scale (10,000 docs, 100K reads/day) that's roughly **$0.56/month**. Full rate table and worked example: design doc §10.
+
 ## Korean — 빠른 시작
 
 이 레포는 **설계 문서**입니다. 코드가 아니라, 스레드의 아이디어를 실행 가능한 설계로 정리한 문서입니다.
@@ -46,4 +50,5 @@ Full key design, access patterns, write paths, and the model-routing flow are in
 - 전체 설계: [`docs/llm-wiki-dynamodb-design.md`](docs/llm-wiki-dynamodb-design.md) (한국어)
 - 핵심만 보려면: §5 데이터 모델, §6 접근 패턴, §8 모델 라우팅
 - 아직 구현된 것은 없습니다. 0단계는 DynamoDB Local(Docker)로 무료 검증합니다.
+- 비용: 온디맨드 기준 월 1달러 안팎 (설계문서 §10에 단가표 + 예시 계산 있음).
 - 출처: Bear_DBA(@bear_dba) 스레드, 2026-12-04 — [스레드 보기](https://www.threads.com/@bear_dba/post/DgjiuzxGOrd)
